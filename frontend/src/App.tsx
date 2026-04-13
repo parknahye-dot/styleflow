@@ -1,82 +1,88 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShoppingBag, User, Search, Menu } from 'lucide-react';
+import { Thermometer } from 'lucide-react';
 import './App.css';
 
 function App() {
-  return (
-    <div className="app-container">
-      {/* Navigation */}
-      <nav className="navbar">
-        <div className="nav-content">
-          <div className="nav-left">
-            <Menu className="icon-btn" size={24} />
-            <Search className="icon-btn" size={24} />
-          </div>
-          
-          <h1 className="logo">StyleFlow</h1>
-          
-          <div className="nav-right">
-            <User className="icon-btn" size={24} />
-            <ShoppingBag className="icon-btn" size={24} />
-          </div>
-        </div>
-        
-        <ul className="nav-links">
-          <li><a href="#">NEW</a></li>
-          <li><a href="#">BEST</a></li>
-          <li><a href="#">CLOTHING</a></li>
-          <li><a href="#">ACCESSORIES</a></li>
-          <li><a href="#">COLLECTION</a></li>
-        </ul>
-      </nav>
+  const categories = [
+    { title: "OATMEAL", desc: "NICE BASIC COLOR\nMORE SOFT TEXTURE\nWITH CARGO PANTS" },
+    { title: "GREY", desc: "MONOTONE CLASSIC MOOD\nSIMPLE AND BASIC REAL DAILY LOOK\nSOFT GREY TONE" },
+    { title: "DARK NAVY", desc: "LUV OUR DARK COLOR HOOD\nWITH EASY PANTS\nNAVY SILHOUETTE" },
+    { title: "BLACK", desc: "SIMPLE IS BEST\nWINTER DAILY LOOK\nLUV OUR MOOD OF BLACK" }
+  ];
 
-      {/* Hero Section */}
-      <main>
-        <section className="hero">
-          <motion.div 
-            className="hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-          >
-            <div className="hero-image-container">
-              <img 
-                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
-                alt="Main Fashion" 
-                className="hero-image"
-              />
-              <div className="hero-overlay">
-                <span className="style-tag">MINIMALIST</span>
-                <h2 className="hero-title">ESSENTIAL PIECES</h2>
-                <p className="hero-subtitle">Designed for your timeless style</p>
-                <button className="cta-button">EXPLORE NOW</button>
+  return (
+    <div className="container">
+      {/* Top Navigation Bar */}
+      <header className="top-nav">
+        <nav>
+          <ul className="nav-menu">
+            <li>BEST 50</li>
+            <li>NEW</li>
+            <li>TOP</li>
+            <li>SHIRT</li>
+            <li>KNIT</li>
+            <li>BOTTOM</li>
+            <li>OUTER</li>
+            <li>OPS/SK</li>
+            <li>ACC</li>
+            <li>하우스브랜드</li>
+            <li>오늘출발 🍓</li>
+            <li>라스트찬스</li>
+            <li>COMMUNITY</li>
+          </ul>
+        </nav>
+      </header>
+
+      <main className="main-content">
+        {/* Left Side: Featured Image Section */}
+        <section className="featured-section">
+          <div className="image-frame main-frame">
+            {/* Placeholder for left image */}
+            <div className="image-placeholder main-img">
+              <div className="indicator">
+                <Thermometer size={18} strokeWidth={1} />
               </div>
             </div>
-          </motion.div>
+          </div>
         </section>
 
-        {/* Categories / Highlights */}
-        <section className="highlights">
-          <div className="highlight-grid">
-            <div className="highlight-item">
-              <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Oatmeal" />
-              <h3>OATMEAL</h3>
-              <p>Soft textures for everyday</p>
-            </div>
-            <div className="highlight-item">
-              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Grey" />
-              <h3>GREY</h3>
-              <p>Modern monotone aesthetics</p>
-            </div>
+        {/* Right Side: Horizontal Product Scroll */}
+        <section className="product-scroll horizontal-scroll">
+          <div className="scroll-inner">
+            {categories.map((cat, index) => (
+              <motion.div 
+                key={index}
+                className="product-card"
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+              >
+                <div className="card-image-frame">
+                  <div className="image-placeholder card-img"></div>
+                </div>
+                <div className="card-info">
+                  <h3>{cat.title}</h3>
+                  <p className="card-desc">
+                    {cat.desc.split('\n').map((line, i) => (
+                      <React.Fragment key={i}>
+                        {line}<br/>
+                      </React.Fragment>
+                    ))}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          
+          {/* Pagination Indicators */}
+          <div className="pagination">
+            {Array.from({ length: 10 }).map((_, i) => (
+              <span key={i} className={`dot ${i === 0 ? 'active' : ''}`}></span>
+            ))}
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="footer">
-        <p>© 2026 StyleFlow. All rights reserved.</p>
-      </footer>
     </div>
   );
 }

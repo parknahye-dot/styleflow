@@ -1,23 +1,18 @@
 :root {
-  /* Color Palette */
-  --bg-primary: #f8f7f4;
-  --bg-secondary: #ffffff;
-  --text-primary: #1a1a1a;
-  --text-secondary: #757575;
-  --accent: #8c7e6a;
-  --border-light: rgba(0, 0, 0, 0.05);
-  --glass-bg: rgba(248, 247, 244, 0.7);
+  /* Color Palette - De-saturated Greige & Monotone */
+  --bg-primary: #DCD9D6; /* 이미지 색감에 맞춘 차분한 그레이지 */
+  --bg-secondary: #E3E1DE;
+  --text-primary: #1A1A1A;
+  --text-secondary: #6A6A6A;
+  --text-light: #8E8E8E;
+  --border-muted: rgba(0, 0, 0, 0.08);
   
   /* Typography */
   --font-serif: "Cormorant Garamond", serif;
   --font-sans: "Inter", sans-serif;
 
-  /* Spacing & Sizes */
-  --max-width: 1440px;
-  --header-height: 80px;
-  
   /* Transitions */
-  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 * {
@@ -30,15 +25,13 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; /* 가로 스크롤 방지 (내부 스크롤 사용) */
 }
 
 #root {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 a {
@@ -51,43 +44,22 @@ ul {
   list-style: none;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
-  font-family: inherit;
-  transition: var(--transition-smooth);
-}
-
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Custom Scrollbar for horizontal scroll */
+.horizontal-scroll::-webkit-scrollbar {
+  height: 2px;
 }
 
-.fade-in {
-  animation: fadeIn 0.8s ease forwards;
+.horizontal-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--text-secondary);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: var(--text-light);
 }
