@@ -1,43 +1,64 @@
 .container {
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: hidden; /* 전체 페이지 넘침 방지 */
+  background-color: var(--bg-primary);
 }
 
 /* Top Navigation */
 .top-nav {
-  padding: 1.5rem 2rem;
+  padding: 1.5rem 2rem 0.5rem 2rem;
   z-index: 10;
+  background-color: var(--bg-primary);
 }
 
-.nav-menu {
+.nav-wrapper {
   display: flex;
-  justify-content: flex-start;
-  gap: 1.5rem;
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: #fff; /* 밝은 배경 위에서도 보일 수 있게 흰색톤이나 회색톤 조정 필요 */
-  mix-blend-mode: difference; /* 배경색에 맞춰 색 반전 효과 */
-  letter-spacing: 0.05em;
-  opacity: 0.9;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
 }
 
-.nav-menu li {
+.nav-left, .nav-right {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  letter-spacing: 0.2rem;
+  text-transform: none;
+}
+
+.icon-btn {
   cursor: pointer;
   transition: opacity 0.3s;
 }
 
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-muted);
+}
+
 .nav-menu li:hover {
-  opacity: 0.6;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* Main Content Layout */
 .main-content {
   flex: 1;
   display: flex;
-  padding: 0 0 2rem 2rem;
+  padding: 2rem 0 2rem 2rem;
   align-items: center;
   position: relative;
 }
@@ -45,9 +66,10 @@
 /* Featured Section (Left) */
 .featured-section {
   width: 35%;
-  height: 80%;
+  height: 75vh;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .main-frame {
@@ -57,58 +79,65 @@
 }
 
 .image-placeholder {
-  background-color: #C1BEBC; /* 이미지 대신 들어갈 차분한 배경색 */
+  background-color: #C1BEBC; 
   width: 100%;
   height: 100%;
   border-radius: 2px;
 }
 
-.main-img {
-  position: relative;
-  /* 실제로 이미지가 들어갈 공간 */
-}
-
 .indicator {
   position: absolute;
   top: 40%;
-  right: -15px;
+  right: -22px;
   background: #fff;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  color: #CC4B4B; /* 빨간색 포인트 */
+  color: #CC4B4B;
+  z-index: 5;
 }
 
-/* Product Scroll (Right) */
-.product-scroll {
+/* New Carousel Structure (Framer Motion) */
+.product-carousel-wrapper {
   flex: 1;
   height: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  padding-left: 3rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-left: 2rem;
-  position: relative;
+  overflow: hidden; /* 내부 트랙이 넘치는 것 감춤 */
 }
 
-.scroll-inner {
+.carousel-container {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.carousel-track {
   display: flex;
-  gap: 1.5rem;
+  gap: 40px; /* 2.5rem 대용 */
+  cursor: grab;
+}
+
+.carousel-track:active {
+  cursor: grabbing;
 }
 
 .product-card {
-  min-width: 320px;
-  max-width: 320px;
+  min-width: 360px;
+  max-width: 360px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
 }
 
 .card-image-frame {
   width: 100%;
-  height: 450px;
+  height: clamp(350px, 55vh, 500px);
   margin-bottom: 1.5rem;
 }
 
@@ -123,54 +152,67 @@
 }
 
 .card-info h3 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   margin-bottom: 0.8rem;
-  color: var(--text-primary);
+  letter-spacing: 0.15em;
 }
 
 .card-desc {
-  font-size: 0.55rem;
+  font-size: 0.65rem;
   line-height: 1.8;
   color: var(--text-light);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.05em;
 }
 
-/* Pagination Dots */
+/* Pagination: 짤림 방지용 하단 여백 확보 */
+.pagination-wrapper {
+  margin-top: 3rem;
+  padding-bottom: 2rem; /* 충분한 여백 제공 */
+}
+
 .pagination {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
-  gap: 0.8rem;
-  padding-bottom: 1rem;
+  gap: 1.2rem;
+  justify-content: flex-start;
 }
 
 .dot {
-  width: 5px;
-  height: 5px;
-  background-color: rgba(255, 255, 255, 0.4);
+  width: 7px;
+  height: 7px;
+  background-color: rgba(0, 0, 0, 0.1);
   border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot:hover {
+  background-color: rgba(0, 0, 0, 0.3);
 }
 
 .dot.active {
-  background-color: #fff;
+  background-color: var(--text-primary);
+  transform: scale(1.4);
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
+  .container {
+    overflow-y: auto;
+  }
   .main-content {
     flex-direction: column;
-    padding-left: 0;
-    overflow-y: auto;
+    padding: 2rem;
   }
   .featured-section {
     width: 100%;
-    height: 400px;
-    padding: 2rem;
+    height: 500px;
+    margin-bottom: 3rem;
   }
-  .product-scroll {
+  .product-carousel-wrapper {
+    padding-left: 0;
     width: 100%;
-    padding: 2rem;
+  }
+  .pagination-wrapper {
+    margin-top: 2rem;
   }
 }
